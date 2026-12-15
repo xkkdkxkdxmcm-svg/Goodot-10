@@ -13,7 +13,6 @@ android {
         applicationId = "com.gootot.engine"
         minSdk = 24
         targetSdk = 35
-
         versionCode = 1
         versionName = "1.0.0"
     }
@@ -23,8 +22,12 @@ android {
         targetCompatibility = JavaVersion.VERSION_17
     }
 
-    kotlinOptions {
-        jvmTarget = "17"
+    kotlin {
+        compilerOptions {
+            jvmTarget.set(
+                org.jetbrains.kotlin.gradle.dsl.JvmTarget.JVM_17
+            )
+        }
     }
 
     buildFeatures {
@@ -35,7 +38,6 @@ android {
         debug {
             isDebuggable = true
         }
-
         release {
             isMinifyEnabled = false
         }
@@ -43,32 +45,12 @@ android {
 }
 
 dependencies {
+    implementation(platform("androidx.compose:compose-bom:2025.10.01"))
+    implementation("androidx.activity:activity-compose:1.12.0")
+    implementation("androidx.compose.ui:ui")
+    implementation("androidx.compose.ui:ui-tooling-preview")
+    implementation("androidx.compose.material3:material3")
+    implementation("io.github.sceneview:sceneview:4.34.0")
 
-    implementation(platform(
-        "androidx.compose:compose-bom:2025.10.01"
-    ))
-
-    implementation(
-        "androidx.activity:activity-compose:1.12.0"
-    )
-
-    implementation(
-        "androidx.compose.ui:ui"
-    )
-
-    implementation(
-        "androidx.compose.ui:ui-tooling-preview"
-    )
-
-    implementation(
-        "androidx.compose.material3:material3"
-    )
-
-    implementation(
-        "io.github.sceneview:sceneview:4.34.0"
-    )
-
-    debugImplementation(
-        "androidx.compose.ui:ui-tooling"
-    )
+    debugImplementation("androidx.compose.ui:ui-tooling")
 }
